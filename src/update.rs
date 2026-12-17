@@ -22,7 +22,7 @@ use std::{
 pub const CURRENT: &str = env!("CARGO_PKG_VERSION");
 
 /// Server di produzione: ancora da creare.
-const DEFAULT_URL: &str = "https://updates.example.invalid/text-expander/latest.json";
+const DEFAULT_URL: &str = "https://github.com/JaxonRailey/rust-text-expander/releases/latest/download/latest.json";
 /// Sostituisce l'indirizzo del manifest, per le prove in locale.
 const URL_ENV: &str = "TEXT_EXPANDER_UPDATE_URL";
 /// Chiave pubblica Ed25519. La privata resta fuori dal progetto.

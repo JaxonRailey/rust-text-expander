@@ -26,11 +26,21 @@ Resta nella tray e sostituisce le tue scorciatoie mentre scrivi, in qualsiasi pr
 - Windows 10 o 11.
 - Per compilare: [Rust](https://www.rust-lang.org/tools/install) con la toolchain MSVC.
 
-## Installazione
+## Download
 
-Scarica o clona questo repository, poi compila dalla sua cartella:
+Scarica `text-expander.exe` dall'[ultima release](https://github.com/JaxonRailey/rust-text-expander/releases/latest) e avvialo.
+Al primo avvio crea `config.json` e `functions.js` accanto a sé.
+
+Windows SmartScreen può mostrare un avviso, perché l'exe non ha una firma Authenticode.
+Scegli «Ulteriori informazioni» e poi «Esegui comunque».
+
+## Compilare dal codice
+
+Clona il repository, poi compila dalla sua cartella:
 
 ```powershell
+git clone https://github.com/JaxonRailey/rust-text-expander.git
+cd rust-text-expander
 cargo build --release
 ```
 
