@@ -6,6 +6,25 @@
   <title>Text Expander per Windows: scrivi una sigla, ottieni la frase</title>
   <meta name="description" content="Firme, risposte, indirizzi e codici in poche battute: scrivi una sigla, premi spazio e il testo è lì. Con funzioni JavaScript. Open source, per Windows.">
   <meta name="theme-color" content="#f4f3ef">
+  <link rel="canonical" href="https://text-expander.loris-af4.workers.dev/">
+
+  <!-- Anteprima nei link condivisi (Open Graph e X/Twitter) -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Text Expander">
+  <meta property="og:locale" content="it_IT">
+  <meta property="og:url" content="https://text-expander.loris-af4.workers.dev/">
+  <meta property="og:title" content="Text Expander per Windows: scrivi una sigla, ottieni la frase">
+  <meta property="og:description" content="Firme, risposte, indirizzi e codici in poche battute: scrivi una sigla, premi spazio e il testo è lì. Con funzioni JavaScript. Open source, per Windows.">
+  <meta property="og:image" content="https://text-expander.loris-af4.workers.dev/og-image.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Text Expander: scrivi :addr, premi spazio e compare l'indirizzo completo.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Text Expander per Windows: scrivi una sigla, ottieni la frase">
+  <meta name="twitter:description" content="Firme, risposte, indirizzi e codici in poche battute: scrivi una sigla, premi spazio e il testo è lì. Con funzioni JavaScript. Open source, per Windows.">
+  <meta name="twitter:image" content="https://text-expander.loris-af4.workers.dev/og-image.png">
+  <meta name="twitter:image:alt" content="Text Expander: scrivi :addr, premi spazio e compare l'indirizzo completo.">
   <link rel="icon" type="image/png" href="icon.png">
   <link rel="stylesheet" href="style.css">
 </head>
@@ -34,9 +53,10 @@
         <h1>Scrivi una sigla.<br><em>Il resto è già scritto.</em></h1>
         <p class="lead">Firma, indirizzo, la solita risposta: li salvi una volta sola. Poi digiti <code>:addr</code>, premi <kbd>spazio</kbd> e il testo è lì, dove stavi scrivendo. Serve una data o un calcolo? La scorciatoia esegue una funzione JavaScript.</p>
         <div class="actions">
-          <a class="btn" href="https://github.com/JaxonRailey/rust-text-expander">Guarda il codice su GitHub <span aria-hidden="true">↗</span></a>
+          <a class="btn" href="https://github.com/JaxonRailey/rust-text-expander/releases/latest/download/text-expander.exe">Scarica per Windows</a>
           <a class="link" href="#prova">Provalo qui, senza installare nulla</a>
         </div>
+        <p class="fineprint">Un solo file .exe, senza installazione. Al primo avvio Windows può chiederti una conferma. <a href="https://github.com/JaxonRailey/rust-text-expander/releases/latest">Novità della versione</a></p>
       </div>
 
       <div class="stage" id="prova">
@@ -168,14 +188,17 @@
       <h2>Open source. Guardaci dentro.</h2>
       <div>
         <p>Licenza MIT. Leggi il codice, modificalo, segnala ciò che non va.</p>
-        <a class="btn" href="https://github.com/JaxonRailey/rust-text-expander">Vai al repository <span aria-hidden="true">↗</span></a>
+        <div class="actions">
+          <a class="btn" href="https://github.com/JaxonRailey/rust-text-expander">Vai al repository <span aria-hidden="true">↗</span></a>
+          <a class="link" href="https://github.com/JaxonRailey/rust-text-expander/releases">Tutte le versioni</a>
+        </div>
       </div>
     </section>
   </main>
 
   <footer class="wrap foot">
     <span>Text Expander per Windows · Open source, licenza MIT</span>
-    <a href="https://github.com/JaxonRailey/rust-text-expander">Codice su GitHub <span aria-hidden="true">↗</span></a>
+    <span><a href="https://github.com/JaxonRailey/rust-text-expander/releases/latest/download/text-expander.exe">Scarica l'ultima versione</a> · <a href="https://github.com/JaxonRailey/rust-text-expander">Codice su GitHub <span aria-hidden="true">↗</span></a></span>
   </footer>
 
   <script src="demo.js"></script>

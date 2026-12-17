@@ -132,6 +132,8 @@ h2 { font-size: clamp(30px, 3.6vw, 46px); line-height: 1.08; }
 .oss { border-top: 0; }
 .oss p { color: var(--muted); max-width: 62ch; margin: 16px 0 28px; }
 .oss .btn { display: inline-block; }
+.hero .fineprint { margin-top: 20px; }
+.oss .actions { margin-top: 0; }
 
 .foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; padding-block: 32px 48px; border-top: 1px solid var(--line); font-size: 14px; color: var(--muted); }
 
