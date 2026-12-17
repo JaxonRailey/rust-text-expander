@@ -1,0 +1,45 @@
+{
+  "_help": [
+    "Come si usa: scrivi il prefisso e la chiave, poi premi spazio. Prova :thanks",
+    "Per modificare: cambia i testi, salva il file e riprova. Non serve riavviare.",
+    "\\n va a capo. Prova :late",
+    "{$} indica dove resta il cursore. Prova :hello-Marco",
+    "{1}, {2} sono parametri, separati da trattini: :meet-lunedì-15.00",
+    "I parametri non contengono spazi, trattini o il prefisso.",
+    "js:nome chiama la funzione nome di functions.js: :vat-100",
+    "Sostituisci i dati di esempio con i tuoi: :sign, :mail, :tel, :addr, :piva"
+  ],
+  "prefix": ":",
+  "shortcuts": {
+    "sign": "Il tuo nome\nIl tuo ruolo\ntu@example.com",
+    "mail": "tu@example.com",
+    "tel": "+39 000 000 0000",
+    "addr": "Via dell'Esempio 12, 00100 Roma (RM)",
+    "piva": "IT00000000000",
+
+    "ok": "Ricevuto, grazie. Controllo tutto e ti faccio sapere entro domani mattina.",
+    "late": "Ciao, scusa il ritardo nella risposta.\nHo letto tutto con calma.\nTi aggiorno entro domani.",
+    "thanks": "Grazie mille e a presto!",
+    "hello": "Ciao {1},\n\n{$}\n\nA presto",
+    "meet": "Possiamo sentirci {1} alle {2}?",
+    "away": "Grazie per il messaggio. Sono fuori ufficio fino al {1} e ti risponderò al mio rientro.",
+
+    "summary": "Sintetizza questo testo in pochi punti chiari:\n\n{$}",
+    "improve": "Riscrivi meglio questo testo, mantenendo significato e tono:\n\n{$}",
+    "fix": "Correggi errori di ortografia, grammatica e punteggiatura, senza cambiare lo stile:\n\n{$}",
+    "short": "Accorcia questo testo senza perdere le informazioni importanti:\n\n{$}",
+    "formal": "Riscrivi questo testo in tono professionale e cortese:\n\n{$}",
+    "simple": "Riscrivi questo testo con parole semplici e frasi brevi:\n\n{$}",
+    "translate": "Traduci in {1} questo testo, con un risultato naturale:\n\n{$}",
+    "reply": "Scrivi una risposta chiara e cortese a questo messaggio:\n\n{$}",
+    "explain": "Spiega in modo semplice, con un esempio pratico: {$}",
+    "eli": "Spiega come se fossi una persona di {1} anni: {$}",
+    "todo": "Estrai da questo testo le cose da fare, con responsabili e scadenze:\n\n{$}",
+    "ideas": "Dammi 10 idee diverse tra loro su: {$}",
+    "compare": "Confronta {1} e {2}: vantaggi, svantaggi e quando scegliere l'uno o l'altro.",
+
+    "sum": "js:sum",
+    "vat": "js:vat",
+    "disc": "js:discount"
+  }
+}

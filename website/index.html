@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Text Expander per Windows: scrivi una sigla, ottieni la frase</title>
+  <meta name="description" content="Firme, risposte, indirizzi e codici in poche battute: scrivi una sigla, premi spazio e il testo è lì. Con funzioni JavaScript. Open source, per Windows.">
+  <meta name="theme-color" content="#f4f3ef">
+  <link rel="icon" type="image/png" href="icon.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#contenuto">Vai al contenuto</a>
+
+  <header class="top wrap">
+    <a class="brand" href="#">
+      <img src="icon.png" alt="" width="28" height="28">
+      <span>Text Expander</span>
+    </a>
+    <nav aria-label="Sezioni">
+      <a href="#perche">Perché usarlo</a>
+      <a href="#configurazione">Funzioni JS</a>
+      <a href="#sintassi">Sintassi</a>
+      <a href="#tastiera">Privacy</a>
+      <a href="#opensource">Open source</a>
+    </nav>
+    <a class="repo" href="https://github.com/JaxonRailey">GitHub <span aria-hidden="true">↗</span></a>
+  </header>
+
+  <main id="contenuto">
+    <section class="hero wrap">
+      <div class="hero-copy">
+        <p class="eyebrow">Open source · per Windows</p>
+        <h1>Scrivi una sigla.<br><em>Il resto è già scritto.</em></h1>
+        <p class="lead">Firma, indirizzo, la solita risposta: li salvi una volta sola. Poi digiti <code>:addr</code>, premi <kbd>spazio</kbd> e il testo è lì, dove stavi scrivendo. Serve una data o un calcolo? La scorciatoia esegue una funzione JavaScript.</p>
+        <div class="actions">
+          <a class="btn" href="https://github.com/JaxonRailey">Guarda il codice su GitHub <span aria-hidden="true">↗</span></a>
+          <a class="link" href="#prova">Provalo qui, senza installare nulla</a>
+        </div>
+      </div>
+
+      <div class="stage" id="prova">
+        <i class="handle tl"></i><i class="handle tr"></i><i class="handle bl"></i><i class="handle br"></i>
+        <div class="editor">
+          <div class="editor-bar">
+            <span>Provalo adesso</span>
+            <button type="button" id="clear">Pulisci</button>
+          </div>
+          <label class="sr" for="pad">Area di prova: scrivi una sigla e premi spazio</label>
+          <textarea id="pad" spellcheck="false" autocomplete="off" autocapitalize="off" autocorrect="off" placeholder="Scrivi :late e premi spazio"></textarea>
+          <p class="status" id="status" aria-live="polite">Tocca a te: scrivi una sigla e premi spazio.</p>
+        </div>
+        <ul class="chips" aria-label="Esempi pronti">
+          <li><button type="button" data-try=":late">:late</button></li>
+          <li><button type="button" data-try=":tel">:tel</button></li>
+          <li><button type="button" data-try=":meet-lunedì-15.00">:meet-lunedì-15.00</button></li>
+          <li><button type="button" data-try=":vat-100">:vat-100</button></li>
+          <li><button type="button" data-try=":disc-20-150">:disc-20-150</button></li>
+        </ul>
+        <p class="fineprint">La demo gira nel tuo browser e imita la logica dell'app. Legge solo ciò che scrivi in questo riquadro.</p>
+      </div>
+    </section>
+
+    <section class="section wrap" id="perche">
+      <div class="section-head">
+        <h2>Tre cose che non riscriverai più.</h2>
+        <p>Piccoli gesti, ripetuti ogni giorno. Bastano poche battute.</p>
+      </div>
+      <ul class="savings">
+        <li>
+          <div><h3>Rispondi per intero, senza fatica</h3><p>Di fretta scappa un «ok» secco. Con la sigla parte la risposta completa e cortese.</p></div>
+          <p class="typed"><code>:ok</code><span>4 battute</span></p>
+          <p class="got">Ricevuto, grazie. Controllo tutto e ti faccio sapere entro domani mattina.<span>74 caratteri</span></p>
+        </li>
+        <li>
+          <div><h3>Il refuso lo correggi una volta</h3><p>Controlli il testo quando lo salvi. Poi esce identico, ogni volta.</p></div>
+          <p class="typed"><code>:addr</code><span>6 battute</span></p>
+          <p class="got">Via dell&#x27;Esempio 12, 00100 Roma (RM)<span>come l&#x27;hai salvato</span></p>
+        </li>
+        <li>
+          <div><h3>La memoria ti serve per altro</h3><p>Partita IVA, ID cliente, telefono: dai loro un nome e smetti di cercarli.</p></div>
+          <p class="typed"><code>:piva</code><span>6 battute</span></p>
+          <p class="got">IT00000000000<span>valore di esempio</span></p>
+        </li>
+      </ul>
+    </section>
+
+    <section class="section wrap" id="sintassi">
+      <div class="section-head">
+        <h2>Tutta la sintassi in cinque righe</h2>
+        <p>Prefisso, nome, spazio. E, se serve, parametri separati da trattini.</p>
+      </div>
+      <dl class="ledger">
+        <div><dt><code>:tel</code></dt><dd>Testo fisso: esce come l'hai salvato.</dd><dd class="out">+39 000 000 0000</dd></div>
+        <div><dt><code>:meet-lunedì-15.00</code></dt><dd><code>{1}</code>, <code>{2}</code>: i segnaposto che i parametri riempiono, nell'ordine.</dd><dd class="out">Possiamo sentirci lunedì alle 15.00?</dd></div>
+        <div><dt><code>{$}</code></dt><dd>Qui resta il cursore, pronto a continuare. Se ce n'è più d'uno, vale il primo.</dd><dd class="out">Ciao <span class="caret"></span>,</dd></div>
+        <div><dt><code>\n</code></dt><dd>Va a capo.</dd><dd class="out">Ciao, scusa il ritardo nella risposta.<br>Ho letto tutto con calma.</dd></div>
+        <div><dt><code>js:vat</code></dt><dd>Chiama una funzione JavaScript. I parametri diventano i suoi argomenti.</dd><dd class="out">:vat-100 → 122.00</dd></div>
+      </dl>
+    </section>
+
+    <section class="section wrap" id="configurazione">
+      <div class="section-head">
+        <h2>Quando il testo fisso non basta</h2>
+        <p>IVA, sconti, conti: collega una sigla alla tua funzione JavaScript.</p>
+      </div>
+      <div class="files">
+        <figure class="file">
+          <figcaption>config.json</figcaption>
+<pre><code>{
+  <span class="k">"prefix"</span>: <span class="s">":"</span>,
+  <span class="k">"shortcuts"</span>: {
+    <span class="k">"tel"</span>: <span class="s">"+39 000 000 0000"</span>,
+    <span class="k">"meet"</span>: <span class="s">"Possiamo sentirci {1} alle {2}?"</span>,
+    <span class="k">"vat"</span>: <span class="s">"js:vat"</span>,
+    <span class="k">"disc"</span>: <span class="s">"js:discount"</span>
+  }
+}</code></pre>
+        </figure>
+        <figure class="file">
+          <figcaption>functions.js</figcaption>
+<pre><code><span class="c">// :vat-100  →  122.00</span>
+<span class="k">function</span> vat(amount) {
+  <span class="k">return</span> (Number(amount) * <span class="s">1.22</span>).toFixed(<span class="s">2</span>);
+}
+
+<span class="c">// :disc-20-150  →  120.00</span>
+<span class="k">function</span> discount(rate, price) {
+  <span class="k">return</span> (Number(price) * (<span class="s">1</span> - Number(rate) / <span class="s">100</span>)).toFixed(<span class="s">2</span>);
+}</code></pre>
+        </figure>
+      </div>
+      <p class="aside">Il motore QuickJS è già dentro l'eseguibile: non installi altro. Non è Node, quindi <code>require</code>, <code>fs</code> e <code>fetch</code> non esistono.</p>
+    </section>
+
+    <section class="keys" id="tastiera">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Legge la tastiera. Ecco cosa ne fa.</h2>
+          <p>Deve leggere i tasti per trovare le sigle. Ecco i fatti, limiti compresi.</p>
+        </div>
+        <div class="keys-grid">
+          <ul class="facts">
+            <li><strong>Ricorda pochissimo.</strong> Al massimo gli ultimi 256 caratteri, solo in RAM. Non li scrive mai su disco.</li>
+            <li><strong>Internet solo per gli aggiornamenti.</strong> Si collega solo quando clicchi «Controlla aggiornamenti». Quello che scrivi resta sul tuo PC.</li>
+            <li><strong>Aggiornamenti firmati.</strong> Installa una versione nuova solo dopo la tua conferma e solo se la firma digitale è valida.</li>
+            <li><strong>Il tuo testo torna negli appunti.</strong> Incolla passando dagli appunti, poi rimette il testo che avevi. L'espansione non entra nella cronologia di <kbd>Win</kbd> <kbd>V</kbd>.</li>
+            <li class="limit"><strong>Attenzione a immagini e file.</strong> Se li hai negli appunti, l'espansione li cancella.</li>
+            <li class="limit"><strong>Solo Windows.</strong> Per macOS e Linux non c'è una versione.</li>
+          </ul>
+          <figure class="tray">
+            <div class="menu" role="img" aria-label="Menu dell'icona nella tray: Attivo, Apri configurazione, Apri funzioni, Controlla aggiornamenti, Esci">
+              <span class="on">Attivo</span>
+              <span>Apri configurazione</span>
+              <span>Apri funzioni</span>
+              <span>Controlla aggiornamenti</span>
+              <hr>
+              <span>Esci</span>
+            </div>
+            <div class="taskbar" aria-hidden="true"><img src="icon.png" alt="" width="18" height="18"></div>
+            <figcaption>Resta nella tray, in disparte. Dall'icona lo metti in pausa quando vuoi.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section wrap oss" id="opensource">
+      <h2>Open source. Guardaci dentro.</h2>
+      <div>
+        <p>Licenza MIT. Leggi il codice, modificalo, segnala ciò che non va.</p>
+        <a class="btn" href="https://github.com/JaxonRailey">Trovalo su GitHub <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap foot">
+    <span>Text Expander per Windows · Open source, licenza MIT</span>
+    <a href="https://github.com/JaxonRailey">Codice su GitHub <span aria-hidden="true">↗</span></a>
+  </footer>
+
+  <script src="demo.js"></script>
+</body>
+</html>

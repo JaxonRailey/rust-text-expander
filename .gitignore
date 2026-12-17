@@ -1,0 +1,29 @@
+# Compilazione
+target/
+
+# Note interne di progetto
+PROJECT.md
+
+# Backup
+*.bak
+.backup/
+
+# Tool, IDE e sistema
+.claude/
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini
+
+# Chiavi e segreti
+*.secret
+*.key
+*.pem
+.env
+.env.*
+
+# File di aggiornamento generati
+latest.json
+latest.json.sig
+*.new
+*.old
